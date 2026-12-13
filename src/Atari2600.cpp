@@ -414,7 +414,9 @@ void Atari2600::syncPorts() {
   }
   default: assert(false); break;
   }
-  pia.writePortB((1 << 0) * !panel[Panel::reset] + (1 << 1) * !panel[Panel::select] +
+  // The unused bits PB2, PB4 and PB5 read as 1.
+  pia.writePortB(0x34 + (1 << 0) * !panel[Panel::reset] +
+                 (1 << 1) * !panel[Panel::select] +
                  (1 << 3) * !panel[Panel::colorMode] +
                  (1 << 6) * !panel[Panel::difficultyLeft] +
                  (1 << 7) * !panel[Panel::difficultyRight]);
