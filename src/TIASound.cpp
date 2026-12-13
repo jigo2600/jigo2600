@@ -28,8 +28,9 @@ void TIASound::reset() {
   counter = 0;
   bufferEnd = 0;
   // Resampler.
-  samples = {};
-  sampleCycles = {};
+  // Avoid large temporary objects (they can overflow the stack of a thread).
+  samples.fill({});
+  sampleCycles.fill({});
   smoother = {};
   lastCycleEmitted = 0;
   emitPosition = 0;

@@ -421,7 +421,9 @@ public:
 
   uint8_t getNUSIZ() const { return NUSIZ; }
 
-  bool getRESMP() const { return ENA && (SC == 1) && (START.get() == 1); }
+  // SC is a bit mask (1 << 7 for the first pixel). RESMP triggers on the second
+  // pixel, which is SC == 1 in TIAPlayerExplicit.
+  bool getRESMP() const { return ENA && (SC == (1 << 6)) && (START.get() == 1); }
 
   void shiftGRP() {
     GRP[1] = GRP[0];
@@ -910,8 +912,9 @@ public:
 
   void setI45(std::array<bool, 2> const& I45) {
     this->I45 = I45;
-    INPT[4] = I45[0] || (INPT45Latched && INPT[4]);
-    INPT[5] = I45[1] || (INPT45Latched && INPT[5]);
+    // In latched mode, an input that went low stays low.
+    INPT[4] = I45[0] && (!INPT45Latched || INPT[4]);
+    INPT[5] = I45[1] && (!INPT45Latched || INPT[5]);
   }
 
   void setINPT(std::uint8_t D) {

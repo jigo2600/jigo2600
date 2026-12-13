@@ -144,7 +144,7 @@ inline bool M6532::getIRQ() const {
 }
 
 inline void M6532::updateA(std::uint8_t newA) {
-  pa7Interrupt |= ((portA ^ newA) & 0x80) && ((bool)portA ^ positiveEdgeDetect);
+  pa7Interrupt |= ((portA ^ newA) & 0x80) && (bool(portA & 0x80) ^ positiveEdgeDetect);
   portA = newA;
 }
 
