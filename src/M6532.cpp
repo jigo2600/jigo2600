@@ -84,7 +84,7 @@ bool M6532::cycle(bool CS, bool RSnot, bool RW, uint16_t address, uint8_t& data)
       case Register::DDRA: DDRA = data; return bool(DDRA);
       case Register::ORB:
         ORB = data;
-        updateB((DDRB & ORA) | (~DDRB & portB));
+        updateB((DDRB & ORB) | (~DDRB & portB));
         return bool(DDRB);
       case Register::DDRB: DDRB = data; return bool(DDRB);
       case Register::TIM1T:
