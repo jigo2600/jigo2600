@@ -912,8 +912,9 @@ public:
 
   void setI45(std::array<bool, 2> const& I45) {
     this->I45 = I45;
-    INPT[4] = I45[0] || (INPT45Latched && INPT[4]);
-    INPT[5] = I45[1] || (INPT45Latched && INPT[5]);
+    // In latched mode, an input that went low stays low.
+    INPT[4] = I45[0] && (!INPT45Latched || INPT[4]);
+    INPT[5] = I45[1] && (!INPT45Latched || INPT[5]);
   }
 
   void setINPT(std::uint8_t D) {
