@@ -421,7 +421,9 @@ public:
 
   uint8_t getNUSIZ() const { return NUSIZ; }
 
-  bool getRESMP() const { return ENA && (SC == 1) && (START.get() == 1); }
+  // SC is a bit mask (1 << 7 for the first pixel). RESMP triggers on the second
+  // pixel, which is SC == 1 in TIAPlayerExplicit.
+  bool getRESMP() const { return ENA && (SC == (1 << 6)) && (START.get() == 1); }
 
   void shiftGRP() {
     GRP[1] = GRP[0];
